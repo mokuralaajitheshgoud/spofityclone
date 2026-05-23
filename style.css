@@ -1,0 +1,665 @@
+:root {
+    --spotify-green: #1db954;
+    --spotify-green-hover: #1ed760;
+    --bg-dark: #121212;
+    --bg-elevated-base: #181818;
+    --bg-elevated-highlight: #282828;
+    --text-base: #b3b3b3;
+    --text-white: #ffffff;
+    --playbar-bg: #181818;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    overflow: hidden; /* Hide main scrollbar, inner elements will scroll */
+}
+
+/* Layout */
+.container {
+    display: flex;
+    height: calc(100vh - 90px); /* 90px is playbar height */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 240px;
+    background-color: #000000;
+    padding: 24px 0 0 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    padding: 0 24px;
+    margin-bottom: 18px;
+    font-size: 24px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.nav-links {
+    list-style: none;
+    padding: 0 8px;
+}
+
+.nav-links li {
+    padding: 0 16px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-base);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    transition: color 0.2s ease;
+    width: 100%;
+}
+
+.nav-links a i {
+    font-size: 20px;
+}
+
+.nav-links a:hover {
+    color: var(--text-white);
+}
+
+.nav-links .active a {
+    color: var(--text-white);
+}
+
+.library-actions {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #282828;
+    margin-left: 24px;
+    margin-right: 24px;
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.library-actions li {
+    padding: 0;
+    margin-bottom: 16px;
+}
+
+.square-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+}
+
+.create-playlist {
+    background-color: var(--text-base);
+    color: #000;
+}
+
+.nav-links a:hover .create-playlist {
+    background-color: var(--text-white);
+}
+
+.liked-songs {
+    background: linear-gradient(135deg, #450af5, #c4efd9);
+    color: var(--text-white);
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    background-image: linear-gradient(rgba(255,255,255,0.1) 0%, var(--bg-dark) 100%);
+    background-color: var(--bg-dark);
+    overflow-y: auto;
+    position: relative;
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    position: sticky;
+    top: 0;
+    background-color: rgba(0,0,0,0.5); /* Semi transparent initially */
+    z-index: 10;
+}
+
+.nav-arrows {
+    display: flex;
+    gap: 16px;
+}
+
+.arrow-btn {
+    background-color: rgba(0,0,0,0.7);
+    border: none;
+    color: var(--text-white);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.upgrade-btn {
+    background-color: transparent;
+    color: var(--text-white);
+    border: 1px solid #878787;
+    border-radius: 500px;
+    padding: 8px 32px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.upgrade-btn:hover {
+    transform: scale(1.04);
+    border-color: var(--text-white);
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #333;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+/* Playlists Section */
+.playlists-section {
+    padding: 24px 32px;
+}
+
+.playlists-section h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 24px;
+}
+
+/* Card */
+.card {
+    background-color: var(--bg-elevated-base);
+    padding: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    position: relative;
+}
+
+.card:hover {
+    background-color: var(--bg-elevated-highlight);
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+}
+
+.card-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-desc {
+    font-size: 14px;
+    color: var(--text-base);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.card-play-btn {
+    position: absolute;
+    right: 24px;
+    bottom: 90px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: var(--spotify-green);
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 8px 8px rgba(0,0,0,0.3);
+}
+
+.card:hover .card-play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card-play-btn:hover {
+    background-color: var(--spotify-green-hover);
+    transform: scale(1.05);
+}
+
+/* Playbar */
+.playbar {
+    height: 90px;
+    background-color: var(--playbar-bg);
+    border-top: 1px solid #282828;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    z-index: 100;
+}
+
+/* Now Playing Info */
+.now-playing {
+    display: flex;
+    align-items: center;
+    width: 30%;
+    min-width: 180px;
+}
+
+.album-art {
+    width: 56px;
+    height: 56px;
+    border-radius: 4px;
+    margin-right: 14px;
+}
+
+.track-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.track-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-white);
+    margin-bottom: 4px;
+    cursor: pointer;
+}
+
+.track-name:hover {
+    text-decoration: underline;
+}
+
+.artist-name {
+    font-size: 12px;
+    color: var(--text-base);
+    cursor: pointer;
+}
+
+.artist-name:hover {
+    color: var(--text-white);
+    text-decoration: underline;
+}
+
+.like-btn {
+    color: var(--text-base);
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.like-btn:hover {
+    color: var(--text-white);
+}
+
+/* Player Controls */
+.player-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 40%;
+    max-width: 722px;
+}
+
+.control-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.control-btn {
+    background: none;
+    border: none;
+    color: var(--text-base);
+    font-size: 16px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.control-btn:hover {
+    color: var(--text-white);
+}
+
+.play-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--text-white);
+    color: #000;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.play-btn:hover {
+    transform: scale(1.05);
+}
+
+.playback-bar {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--text-base);
+}
+
+/* Range Sliders */
+input[type=range] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 4px;
+    background: #535353;
+    border-radius: 2px;
+    outline: none;
+    cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--text-white);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+input[type=range]:hover::-webkit-slider-thumb {
+    opacity: 1;
+}
+
+input[type=range]:hover {
+    background: var(--spotify-green); /* The filled part should Ideally be green, CSS range hack is complex, keeping simple for now or using linear gradient */
+}
+
+/* Extra Controls (Volume) */
+.extra-controls {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 30%;
+    min-width: 180px;
+    gap: 16px;
+}
+
+#volume-bar {
+    width: 90px;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent; 
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3); 
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5); 
+}
+
+/* =========================================
+   Login Page Styles
+========================================= */
+.login-body {
+    background: linear-gradient(rgba(255, 255, 255, 0.1) 0%, #000000 100%);
+    background-color: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-y: auto;
+}
+
+.login-header {
+    width: 100%;
+    padding: 32px;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.login-logo {
+    font-size: 32px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 734px;
+    background-color: var(--bg-dark);
+    border-radius: 8px;
+    padding: 32px;
+    margin-bottom: 64px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+.auth-box {
+    width: 100%;
+    max-width: 324px;
+    margin: 0 auto;
+}
+
+.auth-box.hidden {
+    display: none;
+}
+
+.auth-title {
+    font-size: 32px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 48px;
+    letter-spacing: -1px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 16px;
+}
+
+.input-row {
+    display: flex;
+    gap: 16px;
+}
+
+.half-width {
+    flex: 1;
+}
+
+.input-group label {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    background-color: var(--bg-dark);
+    border: 1px solid #878787;
+    color: var(--text-white);
+    padding: 14px;
+    border-radius: 4px;
+    font-size: 16px;
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.input-group input:hover {
+    border-color: var(--text-white);
+}
+
+.input-group input:focus {
+    outline: 2px solid var(--text-white);
+    border-color: transparent;
+}
+
+.auth-btn {
+    background-color: var(--spotify-green);
+    color: #000;
+    border: none;
+    border-radius: 500px;
+    padding: 14px 32px;
+    font-size: 16px;
+    font-weight: 700;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 16px;
+    margin-bottom: 32px;
+    transition: transform 0.1s, background-color 0.2s;
+}
+
+.auth-btn:hover {
+    background-color: var(--spotify-green-hover);
+    transform: scale(1.04);
+}
+
+.auth-switch {
+    text-align: center;
+    border-top: 1px solid #282828;
+    padding-top: 32px;
+    color: var(--text-base);
+}
+
+.auth-switch span {
+    color: var(--text-white);
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.auth-switch span:hover {
+    color: var(--spotify-green);
+}
+
+/* =========================================
+   Profile Dropdown Styles
+========================================= */
+.profile-dropdown {
+    position: absolute;
+    top: 48px;
+    right: 0;
+    background-color: #282828;
+    border-radius: 4px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+    width: 200px;
+    z-index: 1000;
+    overflow: hidden;
+}
+
+.profile-dropdown.hidden {
+    display: none;
+}
+
+.profile-dropdown-header {
+    padding: 16px;
+    border-bottom: 1px solid #3e3e3e;
+    display: flex;
+    flex-direction: column;
+}
+
+.dropdown-name {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-white);
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.dropdown-username {
+    font-size: 12px;
+    color: var(--text-base);
+    word-break: break-all;
+}
+
+.profile-dropdown-menu {
+    list-style: none;
+    padding: 4px 0;
+}
+
+.profile-dropdown-menu li {
+    padding: 12px 16px;
+    cursor: pointer;
+}
+
+.profile-dropdown-menu li a {
+    text-decoration: none;
+    color: var(--text-white);
+    font-size: 14px;
+    display: block;
+    width: 100%;
+}
+
+.profile-dropdown-menu li:hover {
+    background-color: #3e3e3e;
+}

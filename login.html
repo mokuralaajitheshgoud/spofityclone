@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Spotify Clone</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+    <header class="login-header">
+        <div class="logo login-logo">
+            <i class="fa-brands fa-spotify"></i>
+            <span>Spotify</span>
+        </div>
+    </header>
+
+    <div class="login-container">
+        <!-- Sign In Form (Default) -->
+        <div class="auth-box" id="sign-in-box">
+            <h1 class="auth-title">Log in to Spotify</h1>
+            <form id="sign-in-form">
+                <div class="input-group">
+                    <label for="signin-username">Username</label>
+                    <input type="text" id="signin-username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <label for="signin-password">Password</label>
+                    <input type="password" id="signin-password" placeholder="Password" required>
+                </div>
+                <button type="submit" class="auth-btn">Log In</button>
+            </form>
+            <div class="auth-switch">
+                <p>Don't have an account? <span id="to-signup">Sign up for Spotify</span></p>
+            </div>
+        </div>
+
+        <!-- Sign Up Form (Hidden by default) -->
+        <div class="auth-box hidden" id="sign-up-box">
+            <h1 class="auth-title">Sign up to start listening</h1>
+            <form id="sign-up-form">
+                <div class="input-row">
+                    <div class="input-group half-width">
+                        <label for="signup-firstname">First Name</label>
+                        <input type="text" id="signup-firstname" placeholder="First Name" required>
+                    </div>
+                    <div class="input-group half-width">
+                        <label for="signup-lastname">Last Name</label>
+                        <input type="text" id="signup-lastname" placeholder="Last Name" required>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="signup-username">Username</label>
+                    <input type="text" id="signup-username" placeholder="Choose a username" required>
+                </div>
+                <div class="input-group">
+                    <label for="signup-password">Password</label>
+                    <input type="password" id="signup-password" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="auth-btn">Sign Up</button>
+            </form>
+            <div class="auth-switch">
+                <p>Already have an account? <span id="to-signin">Log in here</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>
