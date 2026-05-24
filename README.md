@@ -20,7 +20,7 @@ A static Spotify-inspired UI built with HTML, CSS, and JavaScript.
 py -3 -m http.server 8000
 ```
 
-3. Open `http://localhost:8000/` in your browser.
+3. Open `[http://localhost:8000/](http://127.0.0.1:5500/)` in your browser.
 
 ## Notes
 
